@@ -12,6 +12,10 @@ Not checked says what was not, and the one thing that would settle it.
 
 ### Changed
 
+- [W] Use the short local folder `ponytail`. Keep the upstream verification
+  checkout in ignored `data/upstream/` so the renamed project cannot select
+  itself. Existing package and remote names are unchanged.
+
 ### Deprecated
 
 ### Removed

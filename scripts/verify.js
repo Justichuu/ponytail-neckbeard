@@ -8,26 +8,29 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const sibling = process.env.PONYTAIL_DIR
   ? path.resolve(process.env.PONYTAIL_DIR)
-  : path.resolve(root, '..', 'ponytail');
+  : path.join(root, 'data', 'upstream');
 
 function run(cwd, args) {
   const r = spawnSync(process.execPath, args, { cwd, encoding: 'utf8' });
   return { code: r.status, out: (r.stdout || '') + (r.stderr || '') };
 }
 
-function ensurePonytail() {
-  const pkg = path.join(sibling, 'package.json');
-  if (fs.existsSync(pkg)) return sibling;
-  fs.mkdirSync(path.dirname(sibling), { recursive: true });
+function ensurePonytail(candidate = sibling) {
+  if (fs.existsSync(candidate) && fs.realpathSync(candidate) === fs.realpathSync(root)) {
+    throw new Error('PONYTAIL_DIR must name the separate upstream repository');
+  }
+  const pkg = path.join(candidate, 'package.json');
+  if (fs.existsSync(pkg)) return candidate;
+  fs.mkdirSync(path.dirname(candidate), { recursive: true });
   const clone = spawnSync('git', [
     'clone', '--depth', '1',
     'https://github.com/DietrichGebert/ponytail.git',
-    sibling,
+    candidate,
   ], { encoding: 'utf8' });
   if (clone.status !== 0) {
     throw new Error(clone.stderr || clone.stdout || 'clone failed');
   }
-  return sibling;
+  return candidate;
 }
 
 function main() {
@@ -85,4 +88,5 @@ function main() {
   process.exitCode = self.code === 0 && pony.code === 0 && hole && aligned ? 0 : 1;
 }
 
-main();
+module.exports = { ensurePonytail };
+if (require.main === module) main();
