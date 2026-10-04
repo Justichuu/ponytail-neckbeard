@@ -7,6 +7,11 @@ const os = require('node:os');
 const path = require('node:path');
 const { main } = require('../src/cli');
 
+test('verification refuses this checkout as its own upstream', () => {
+  const { ensurePonytail } = require('../scripts/verify');
+  assert.throws(() => ensurePonytail(path.resolve(__dirname, '..')), /separate upstream/);
+});
+
 function run(dir, argv) {
   const oldOut = process.stdout.write;
   const oldErr = process.stderr.write;

@@ -3,5 +3,6 @@ data/*.json
 data/*.svg
 data/*.txt
 data/frames/
+data/upstream/
 !data/.gitkeep
 swap-receipt.json

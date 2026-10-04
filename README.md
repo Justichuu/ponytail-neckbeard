@@ -85,10 +85,13 @@ npm run verify
 ```
 
 `npm test` checks this repository. `npm run verify` also checks alignment with
-the original Ponytail. It reuses `PONYTAIL_DIR` or a sibling `../ponytail`
-checkout; if neither exists, it makes a shallow network clone of the public
-repository. That extra check needs Git, network access, and space for the
-checkout. It does not install dependencies.
+the original Ponytail. Set `PONYTAIL_DIR` to a separate upstream checkout, or
+it makes a shallow network clone inside ignored `data/upstream/`. It refuses
+this repository as its own upstream. That extra check needs Git, network
+access, and space for the checkout. It does not install dependencies.
+
+The local folder is `ponytail`; the existing remote and package name remain
+`ponytail-neckbeard`.
 
 The moving parts are deliberately small:
 
