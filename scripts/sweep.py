@@ -16,7 +16,7 @@ one category only, the one where the bytes are provably still present under
 another name in the same repo.
 
     python scripts/sweep.py                    every repo under the root
-    python scripts/sweep.py --root F:/code     somewhere else
+    python scripts/sweep.py --root ../repos   somewhere else
     python scripts/sweep.py --repo veskara     just one
     python scripts/sweep.py --remove-exact-copies    the only destructive flag
 """
@@ -167,7 +167,7 @@ def report(repos: list[Repo], root: Path) -> list[tuple[Repo, dict]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--root", default=r"F:\code")
+    ap.add_argument("--root", default=".", help="the folder of repositories to sweep (default: this folder)")
     ap.add_argument("--repo", help="only the repo whose folder is named this")
     ap.add_argument("--remove-exact-copies", action="store_true")
     args = ap.parse_args()
