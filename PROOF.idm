@@ -1,0 +1,9 @@
+note Ponytail proof: YAGNI 50-to-1 line compression and deletion delta conservation
+value bloated_lines is 50
+value stdlib_lines is 1
+step deleted_lines is bloated_lines minus stdlib_lines
+step check_sum is stdlib_lines plus deleted_lines
+claim deleted_lines same as 49
+claim check_sum same as bloated_lines
+ask deleted_lines
+note [W] Ponytail proves replacing 50 bloated lines with 1 stdlib line deletes 49 lines and conserves the 50-line budget, with 2 claims settled true and 0 failed.
