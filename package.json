@@ -13,6 +13,7 @@
     "commands/",
     "examples/",
     "src/",
+    "scripts/",
     "LICENSE"
   ],
   "scripts": {

@@ -90,8 +90,8 @@ it makes a shallow network clone inside ignored `data/upstream/`. It refuses
 this repository as its own upstream. That extra check needs Git, network
 access, and space for the checkout. It does not install dependencies.
 
-The local folder is `ponytail`; the existing remote and package name remain
-`ponytail-neckbeard`.
+The package name is `ponytail-neckbeard`. Scripts find their files from the
+repository root, so the folder can have any name.
 
 The moving parts are deliberately small:
 

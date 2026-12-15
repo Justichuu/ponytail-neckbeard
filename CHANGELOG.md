@@ -9,20 +9,21 @@ Not checked says what was not, and the one thing that would settle it.
 
 ## [Unreleased]
 
-### Added
-
 ### Changed
 
-- [W] Use the short local folder `ponytail`. Keep the upstream verification
-  checkout in ignored `data/upstream/` so the renamed project cannot select
-  itself. Existing package and remote names are unchanged.
-
-### Deprecated
-
-### Removed
+- [R] Keep the upstream verification checkout in ignored `data/upstream/`
+  (`scripts/verify.js` reads it from the repository root). The package name
+  stays `ponytail-neckbeard`.
+- [R] README: the folder-name sentence now says scripts find their files from
+  the repository root, so the folder can have any name (2026-12-14).
 
 ### Fixed
 
-### Security
+- [R] `package.json` `files` now lists `scripts/`, so the `ponytail-try`
+  command (`bin`) and `scripts/verify.js` are in a packed package
+  (2026-12-14). No test was added or run for this.
 
 ### Not checked
+
+- `npm test`, `npm run try` and `npm run verify` were not run on 2026-12-14:
+  the session had no shell.
