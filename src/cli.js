@@ -51,7 +51,7 @@ function lineForSurface(row) {
 }
 
 function getInstructions(state, coneState, t) {
-  const coneNow = cone.status(coneState, t);
+  const coneNow = cone.status(coneState, t, { since: state.shavedAt });
   const snap = scratch.status(state, coneNow);
   const open = scratch.current(state);
   const coneLines = coneNow.surfaces.map(lineForSurface).join('\n');
@@ -292,7 +292,7 @@ function main(argv, root) {
 
     if (cmd === 'allow') {
       if (!flags.surface) {
-        const snap = cone.status(bundle.cone, t);
+        const snap = cone.status(bundle.cone, t, { since: bundle.state.shavedAt });
         const text = snap.surfaces.map(lineForSurface).join('\n');
         print(flags, text, snap);
         return snap.surfaces.some((row) => row.state === 'FRESH') ? 0 : 1;
@@ -318,7 +318,7 @@ function main(argv, root) {
 
     if (cmd === 'status' || cmd === 'cone') {
       const text = getInstructions(bundle.state, bundle.cone, t);
-      print(flags, text + '\n' + span.format(bundle.state), scratch.status(bundle.state, cone.status(bundle.cone, t)));
+      print(flags, text + '\n' + span.format(bundle.state), scratch.status(bundle.state, cone.status(bundle.cone, t, { since: bundle.state.shavedAt })));
       return 0;
     }
 
