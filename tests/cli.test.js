@@ -159,3 +159,14 @@ test('cli has no look command', () => {
   assert.equal(r.code, 2);
   assert.match(r.err, /unknown command/);
 });
+
+test('cli allow with no surface ignores pre-shave spectacles', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nb-'));
+  run(dir, ['spectacles', '--surface', 'desktop', '--seen', 'tray icon', '--bottom', '--manual', '--delay-off', '--now', '1000']);
+  assert.equal(run(dir, ['allow', '--now', '1100']).code, 0);
+  run(dir, ['shave', '--now', '2000']);
+  assert.equal(run(dir, ['allow', '--surface', 'desktop', '--now', '2100']).code, 1);
+  const r = run(dir, ['allow', '--now', '2100']);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /desktop\s+BLIND/);
+});

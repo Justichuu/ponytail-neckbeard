@@ -228,11 +228,11 @@ function allow(cone, surface, t, opts = {}) {
   return { ok: true, reason: 'timelike', surface: s, observation: hit, ageMs: ageMs(hit, t) };
 }
 
-function status(cone, t) {
+function status(cone, t, opts = {}) {
   return {
     t: now(t),
     surfaces: WORLD_SURFACES.map((surface) => {
-      const hit = latestFresh(cone, surface, t);
+      const hit = latestFresh(cone, surface, t, opts.since);
       if (!hit) return { surface, state: 'BLIND' };
       if (needsLamp(hit) && !isOn(hit, t)) {
         return {
